@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAW ASPIRANTS CBT MOCK</title>
+    <!-- Tailwind CSS for high quality design token styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        img {
+            pointer-events: none;
+        }
+        /* Custom scrollbar to keep layout clean */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @media screen and (max-width: 480px) {
+            body {
+                min-height: 100dvh;
+            }
+
+            header .max-w-7xl {
+                padding: 0.75rem 0.75rem 1rem;
+            }
+
+            header h1 {
+                font-size: 0.95rem;
+                line-height: 1.2;
+            }
+
+            header p {
+                font-size: 0.62rem;
+                letter-spacing: 0.04em;
+            }
+
+            header > .max-w-7xl > div:last-child {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.75rem;
+                align-self: stretch;
+            }
+
+            nav > .max-w-7xl {
+                padding: 0.5rem 0.75rem;
+            }
+
+            nav > .max-w-7xl > div:last-child {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            nav button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            main {
+                padding: 0.75rem;
+                height: auto;
+                min-height: calc(100dvh - 180px);
+                overflow: visible;
+            }
+
+            section {
+                overflow: visible;
+            }
+
+            #question-text {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            #options-container > div {
+                padding: 0.75rem;
+            }
+
+            #btn-prev,
+            #btn-next,
+            #btn-submit {
+                width: 100%;
+            }
+
+            #btn-submit {
+                margin-top: 0.25rem;
+            }
+
+            #candidate-name-input {
+                font-size: 0.95rem;
+            }
+            /* Ensure result matrix is readable on narrow screens: allow horizontal scroll and smaller table layout */
+            #results-modal .bg-white {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #results-modal table {
+                min-width: 560px;
+                font-size: 0.78rem;
+                border-collapse: separate;
+            }
+
+            #results-modal th, #results-modal td {
+                padding: 0.5rem 0.6rem;
+            }
+
+            /* Make subject rows display as compact cards when very narrow */
+            @media screen and (max-width: 380px) {
+                #results-modal table { min-width: 480px; }
+                #results-modal td, #results-modal th { font-size: 0.72rem; }
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex flex-col min-h-screen select-none">
+
+    <!-- JAMB Top Navigation bar -->
+    <header class="bg-blue-800 text-white shadow-md border-b-4 border-amber-500 shrink-0">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Styled vector replacement of the classic JAMB Eagle emblem -->
+                <div class="bg-amber-500 text-blue-900 p-2 rounded-full flex items-center justify-center font-bold text-lg h-12 w-12 border-2 border-white shadow shadow-inner">
+                    CBT
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-tight">LAW ASPIRANTS CBT MOCK</h1>
+                    <p class="text-xs text-amber-300 font-semibold tracking-wider">MOCK EXAM PRACTICE FOR LAW ASPIRANTS</p>
+                </div>
+            </div>
+            
+            <!-- Real-time Exam Timer & Candidate Card -->
+            <div class="flex items-center gap-6 self-end md:self-auto">
+                <div class="bg-red-700 px-4 py-2 rounded-lg border border-red-500 shadow-lg text-center min-w-[120px]">
+                    <span class="text-xs block text-red-200 uppercase font-bold tracking-wider">Time Left</span>
+                    <span id="timer-display" class="text-xl font-mono font-bold text-white tracking-widest">20:00</span>
+                </div>
+                <div class="hidden sm:block text-right text-sm">
+                    <span class="block font-bold text-amber-300">Reg No: 202610485902JA</span>
+                    <span class="block font-medium text-white text-xs opacity-90">Candidate: <span id="header-candidate-name">Candidate</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub header subject navigation -->
+    <nav class="bg-blue-900 text-white text-sm shrink-0 shadow border-b border-blue-950">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+            <!-- Subject tabs dynamic trigger -->
+            <div id="subject-tabs-container" class="flex overflow-x-auto gap-1 py-2">
+                <!-- Injected dynamically by JS -->
+            </div>
+            <!-- CBT Utility buttons -->
+            <div class="flex items-center gap-2 py-2">
+                <button onclick="showHistory()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1 transition">
+                    <span class="material-icons text-sm">history</span> HISTORY
+                </button>
+                <button onclick="toggleCalculator()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1 transition">
+                    <span class="material-icons text-sm">calculate</span> CALCULATOR [C]
+                </button>
+                <button onclick="showInstructions()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1 transition">
+                    <span class="material-icons text-sm">info</span> HELP [H]
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Exam Workspace Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-4 overflow-hidden h-[calc(100vh-140px)]">
+        
+        <!-- Left Side: Interactive Question Panel -->
+        <section class="lg:col-span-3 bg-white rounded-xl shadow-md border border-slate-200 flex flex-col overflow-hidden h-full">
+            <!-- Question header context bar -->
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-2">
+                    <span id="current-subject-badge" class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Use of English</span>
+                    <span class="text-slate-400 text-xs">|</span>
+                    <span id="question-progress-count" class="text-slate-700 font-semibold text-sm">Question 1 of 15</span>
+                </div>
+                <div class="text-xs text-slate-500 font-semibold">
+                    Global Progress: <span id="global-progress-percent" class="text-blue-700">0%</span> Complete
+                </div>
+            </div>
+
+            <!-- Question Display Workspace -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Question stem -->
+                <div class="space-y-4">
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold block">Question Stem</span>
+                    <p id="question-text" class="text-slate-800 text-lg font-medium leading-relaxed">
+                        Loading questions, please wait...
+                    </p>
+                </div>
+
+                <!-- Multiple Choice Options -->
+                <div class="space-y-3">
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold block">Options</span>
+                    <div id="options-container" class="grid grid-cols-1 gap-3">
+                        <!-- Options generated dynamically by JS -->
+                    </div>
+                </div>
+                
+                <!-- Review Explanation Block (Only visible after submission) -->
+                <div id="explanation-container" class="hidden bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg mt-6">
+                    <span class="text-xs uppercase tracking-widest text-emerald-800 font-bold block mb-1">Explanation & Review</span>
+                    <p id="explanation-text" class="text-sm text-emerald-900 leading-relaxed">
+                        Explanation details go here.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Bar -->
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4 shrink-0">
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button id="btn-prev" onclick="prevQuestion()" class="flex-1 sm:flex-initial bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-1 transition">
+                        <span class="material-icons text-sm">chevron_left</span> PREVIOUS [P]
+                    </button>
+                    <button id="btn-next" onclick="nextQuestion()" class="flex-1 sm:flex-initial bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-1 transition shadow">
+                        NEXT [N] <span class="material-icons text-sm">chevron_right</span>
+                    </button>
+                </div>
+                <button id="btn-submit" onclick="confirmSubmit()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-2.5 rounded-lg flex items-center justify-center gap-1 shadow transition">
+                    <span class="material-icons text-sm">done_all</span> SUBMIT EXAM [S]
+                </button>
+            </div>
+        </section>
+
+        <!-- Right Side: Sidebar Navigation Grid and Candidate info -->
+        <section class="lg:col-span-1 flex flex-col gap-4 overflow-hidden h-full">
+            <!-- Candidate Details Card -->
+            <div class="bg-white rounded-xl shadow border border-slate-200 p-4 shrink-0 flex items-center gap-3">
+                <div class="h-16 w-16 bg-slate-100 rounded-lg overflow-hidden border border-slate-200 shrink-0">
+                    <img src="https://placehold.co/150x150/0369a1/ffffff?text=CANDIDATE" alt="Candidate Portrait" class="object-cover h-full w-full">
+                </div>
+                <div class="min-w-0 w-full space-y-2">
+                    <label for="candidate-name-input" class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Enter your name</label>
+                    <input id="candidate-name-input" type="text" maxlength="30" placeholder="Your name here" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                    <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Logged In</span>
+                    <h2 id="profile-name-display" class="text-sm font-bold text-slate-800 truncate">Candidate</h2>
+                    <span class="text-xs text-slate-500 font-mono">Reg: 202610485902JA</span>
+                </div>
+            </div>
+
+            <!-- Interactive Navigation Map (1-50 Questions Grid) -->
+            <div class="bg-white rounded-xl shadow border border-slate-200 p-4 flex-1 flex flex-col overflow-hidden">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100 shrink-0">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Subject Maps</h3>
+                    <span id="answered-badge" class="bg-slate-100 text-slate-700 font-bold text-xs px-2.5 py-0.5 rounded-full">0/50 Answered</span>
+                </div>
+                <!-- Interactive grid scrolling wrapper -->
+                <div id="grid-container" class="flex-1 overflow-y-auto pt-4 grid grid-cols-5 gap-2 content-start">
+                    <!-- Buttons generated dynamically by JS -->
+                </div>
+                <!-- Grid legend guide -->
+                <div class="border-t border-slate-100 pt-3 mt-3 grid grid-cols-3 gap-2 shrink-0 text-[10px] uppercase font-bold text-slate-500">
+                    <div class="flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-blue-600 inline-block"></span> Current</div>
+                    <div class="flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-emerald-600 inline-block"></span> Answered</div>
+                    <div class="flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-slate-200 inline-block border border-slate-300"></span> Empty</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Integrated Scientific Calculator Overlay -->
+    <div id="calculator-widget" class="hidden fixed bottom-16 right-4 w-72 bg-slate-950 text-white rounded-2xl shadow-2xl border border-slate-800 p-4 z-50">
+        <div class="flex justify-between items-center mb-3">
+            <span class="text-xs font-bold uppercase text-slate-400 flex items-center gap-1">
+                <span class="material-icons text-sm">calculate</span> JAMB Calculator
+            </span>
+            <button onclick="toggleCalculator()" class="text-slate-400 hover:text-white transition">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <!-- Calc screen -->
+        <div id="calc-screen" class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-right font-mono text-2xl font-bold tracking-tight mb-3 truncate select-text h-14 flex items-center justify-end">0</div>
+        <!-- Calc Buttons -->
+        <div class="grid grid-cols-4 gap-2 text-sm font-semibold">
+            <button onclick="calcClear()" class="bg-red-950 text-red-300 p-3 rounded-lg hover:bg-red-900 transition">C</button>
+            <button onclick="calcBack()" class="bg-slate-800 text-slate-300 p-3 rounded-lg hover:bg-slate-700 transition">⌫</button>
+            <button onclick="calcOp('/')" class="bg-amber-600 text-white p-3 rounded-lg hover:bg-amber-500 transition">/</button>
+            <button onclick="calcOp('*')" class="bg-amber-600 text-white p-3 rounded-lg hover:bg-amber-500 transition">*</button>
+
+            <button onclick="calcNum('7')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">7</button>
+            <button onclick="calcNum('8')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">8</button>
+            <button onclick="calcNum('9')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">9</button>
+            <button onclick="calcOp('-')" class="bg-amber-600 text-white p-3 rounded-lg hover:bg-amber-500 transition">-</button>
+
+            <button onclick="calcNum('4')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">4</button>
+            <button onclick="calcNum('5')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">5</button>
+            <button onclick="calcNum('6')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">6</button>
+            <button onclick="calcOp('+')" class="bg-amber-600 text-white p-3 rounded-lg hover:bg-amber-500 transition">+</button>
+
+            <button onclick="calcNum('1')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">1</button>
+            <button onclick="calcNum('2')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">2</button>
+            <button onclick="calcNum('3')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">3</button>
+            <button id="calc-equal-btn" onclick="calcEqual()" class="row-span-2 bg-emerald-600 text-white p-3 rounded-lg hover:bg-emerald-500 transition flex items-center justify-center font-bold text-xl">=</button>
+
+            <button onclick="calcNum('0')" class="col-span-2 bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">0</button>
+            <button onclick="calcNum('.')" class="bg-slate-800 hover:bg-slate-700 transition p-3 rounded-lg">.</button>
+        </div>
+    </div>
+
+    <!-- Custom CBT Modal Overlays (Prevent raw dialog alerts) -->
+    <div id="custom-modal-overlay" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <!-- Dialog structure -->
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden transform scale-95 transition-transform duration-200">
+            <!-- Modal Body -->
+            <div class="p-6 text-center space-y-4">
+                <div id="modal-icon-container" class="h-16 w-16 bg-blue-100 text-blue-600 rounded-full mx-auto flex items-center justify-center">
+                    <span id="modal-icon" class="material-icons text-3xl">info</span>
+                </div>
+                <h3 id="modal-title" class="text-xl font-bold text-slate-800">CBT System Information</h3>
+                <p id="modal-message" class="text-sm text-slate-600 leading-relaxed">
+                    Default system notification message.
+                </p>
+            </div>
+            <!-- Modal Actions -->
+            <div id="modal-footer" class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex gap-3 justify-end">
+                <button id="modal-btn-cancel" onclick="closeModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200 rounded-lg transition">Cancel</button>
+                <button id="modal-btn-action" class="px-4 py-2 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow transition">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Backdrop Info Panel Modal -->
+    <div id="instructions-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-blue-800 text-white px-6 py-4 flex justify-between items-center">
+                <span class="font-bold flex items-center gap-1"><span class="material-icons text-sm">settings_suggest</span> SYSTEM INSTRUCTIONS & HOTKEYS</span>
+                <button onclick="closeInstructions()" class="text-white hover:opacity-80 transition"><span class="material-icons">close</span></button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-slate-700">
+                <p class="font-semibold text-blue-800">You are configured with the standard JAMB UTME Keyboard Shortkey shortcuts for high efficiency:</p>
+                <ul class="space-y-2 list-disc pl-5">
+                    <li><strong>[A], [B], [C], [D]</strong> — Choose corresponding option for the current question</li>
+                    <li><strong>[P]</strong> — Navigate to the <em>Previous</em> Question</li>
+                    <li><strong>[N]</strong> — Navigate to the <em>Next</em> Question</li>
+                    <li><strong>[S]</strong> — Launch <em>Submit</em> Dialog confirmation</li>
+                    <li><strong>[C]</strong> — Toggle <em>Calculator</em> display widget</li>
+                    <li><strong>[H]</strong> — Toggle this <em>Help / Instructions</em> screen</li>
+                </ul>
+                <p class="text-xs bg-amber-50 border border-amber-200 p-2 text-amber-900 rounded-lg">
+                    <strong>Note:</strong> Double-clicking or hitting Submit immediately saves your session. Auto-submission will execute exactly at 00:00!
+                </p>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 text-right">
+                <button onclick="closeInstructions()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition shadow">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam History Modal -->
+    <div id="history-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-blue-800 text-white px-6 py-4 flex justify-between items-center">
+                <span class="font-bold flex items-center gap-1"><span class="material-icons text-sm">history</span> MY EXAM HISTORY</span>
+                <button onclick="closeHistory()" class="text-white hover:opacity-80 transition"><span class="material-icons">close</span></button>
+            </div>
+            <div class="p-6">
+                <p class="text-sm text-slate-600 mb-4">Your saved mock attempts are listed here. Open any one to review the corrections and answers.</p>
+                <div id="history-list" class="space-y-3 max-h-[60vh] overflow-y-auto"></div>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 text-right">
+                <button onclick="closeHistory()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition shadow">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Post-Exam Review and Assessment Modal Overlay -->
+    <div id="results-modal" class="hidden fixed inset-0 bg-slate-900/90 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-blue-800 text-white p-6 text-center border-b-4 border-amber-500">
+                <span class="bg-amber-400 text-blue-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-2 inline-block">Official Result Sheet</span>
+                <h2 class="text-2xl font-black">UTME CBT SYSTEM REPORT</h2>
+                <p class="text-xs text-blue-200 mt-1">Joint Admissions and Matriculation Board (National Mock Exam Portal)</p>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <!-- Score summary banner card -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <div class="text-center md:text-left">
+                        <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Candidate Grade</span>
+                        <h4 id="results-candidate-name" class="text-lg font-bold text-slate-800 leading-tight">Candidate</h4>
+                        <p class="text-xs text-slate-500">No: 202610485902JA</p>
+                    </div>
+                    <div class="text-center border-y md:border-y-0 md:border-x border-slate-200 py-3 md:py-0">
+                        <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Aggregate Score</span>
+                        <div class="text-3xl font-black text-blue-700" id="results-total-score">0 / 400</div>
+                        <p class="text-xs text-slate-500" id="results-percent-score">0% Score</p>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Time Invested</span>
+                        <div class="text-xl font-bold text-slate-800" id="results-time-elapsed">00:00</div>
+                        <p class="text-xs text-slate-500">of 20 minutes allocated</p>
+                    </div>
+                </div>
+
+                <!-- Subject-by-Subject analysis table visualizer -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Subject Performance Matrix</h3>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                                    <th class="p-3">Subject Name</th>
+                                    <th class="p-3 text-center">Questions</th>
+                                    <th class="p-3 text-center">Correct Answers</th>
+                                    <th class="p-3 text-right">Accuracy Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-table-body" class="divide-y divide-slate-100 text-slate-700 font-medium">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Action Button Controls -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="startReviewMode()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                        <span class="material-icons">visibility</span> REVIEW EXAM CORRECTIONS
+                    </button>
+                    <button onclick="resetExamState()" class="flex-1 bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                        <span class="material-icons">replay</span> RESTART EXPERIMENT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const candidateNameInput = document.getElementById('candidate-name-input');
+        const profileNameElements = [
+            document.getElementById('profile-name-display'),
+            document.getElementById('header-candidate-name'),
+            document.getElementById('results-candidate-name')
+        ].filter(Boolean);
+
+        function updateCandidateNameDisplay() {
+            const enteredName = (candidateNameInput?.value || '').trim();
+            const displayName = enteredName || 'Candidate';
+            profileNameElements.forEach((element) => {
+                if (element) {
+                    element.textContent = displayName;
+                }
+            });
+            localStorage.setItem('candidateName', displayName);
+        }
+
+        if (candidateNameInput) {
+            const savedName = localStorage.getItem('candidateName');
+            if (savedName) {
+                candidateNameInput.value = savedName;
+            }
+            candidateNameInput.addEventListener('input', updateCandidateNameDisplay);
+            candidateNameInput.addEventListener('change', updateCandidateNameDisplay);
+            updateCandidateNameDisplay();
+        }
+
+        const TOTAL_QUESTIONS = 50;
+        const MARKS_PER_QUESTION = 8;
+        const MAX_EXAM_SCORE = TOTAL_QUESTIONS * MARKS_PER_QUESTION;
+
+        // High quality full 50 questions database covering Use of English, Lit-in-English, Government, CRS
+        const QUESTIONS_DATABASE = [
+            // SUBJECT: Use of English (1-15)
+            {
+                id: 1,
+                subject: "English",
+                subjectIndex: 1,
+                question: "The director, as well as his technical consultants and executive board members, _______ expected to attend the commissioning of the mega refinery project in Lagos.",
+                options: [
+                    "were initially",
+                    "is strictly",
+                    "are officially",
+                    "have been recently"
+                ],
+                correct: 1,
+                explanation: "Under the rules of grammatical concord, parenthetical clauses introduced by phrases such as 'as well as', 'along with', or 'in addition to' do not change the number of the main subject. The true subject is 'The director' (singular), which mandates the singular verb 'is strictly'."
+            },
+            {
+                id: 2,
+                subject: "English",
+                subjectIndex: 2,
+                question: "Choose the option nearest in meaning to the underlined word:<br><br>The defense attorney’s defense argument was completely <strong><u>specious</u></strong>, though it successfully bewildered the undisciplined members of the jury.",
+                options: [
+                    "unassailable and meticulous",
+                    "misleadingly plausible but fallacious",
+                    "unusually profound and convincing",
+                    "redundant and incoherent"
+                ],
+                correct: 1,
+                explanation: "The word 'specious' describes something that looks correct, attractive, or plausible on the surface, but is actually false or hollow. Thus, 'misleadingly plausible but fallacious' is nearest in meaning."
+            },
+            {
+                id: 3,
+                subject: "English",
+                subjectIndex: 3,
+                question: "Choose the option opposite in meaning to the underlined word:<br><br>The national assembly's implementation of economic cuts was intended to cure the central economy of its <strong><u>chronic</u></strong> hyper-inflationary deficit.",
+                options: [
+                    "recurrent",
+                    "persistent",
+                    "temporary",
+                    "acute"
+                ],
+                correct: 2,
+                explanation: "The word 'chronic' refers to something of long-standing, recurring, or persistent duration. Its opposite is 'temporary' or transient."
+            },
+            {
+                id: 4,
+                subject: "English",
+                subjectIndex: 4,
+                question: "Neither the rebellious student union executives nor the Vice Chancellor of the institution _______ prepared to shift positions during the conciliation talks.",
+                options: [
+                    "appear to be",
+                    "is currently",
+                    "are fully",
+                    "were seen"
+                ],
+                correct: 1,
+                explanation: "When correlative conjunctions 'neither... nor' connect subjects of different numbers, proximity concord dictates that the verb must agree with the subject closest to it. Here, the closest subject is 'the Vice Chancellor' (singular), so the singular verb 'is currently' is correct."
+            },
+            {
+                id: 5,
+                subject: "English",
+                subjectIndex: 5,
+                question: "The unexpected and rigorous forensic audit of the parastatal's balance sheets sparked extreme _______ within the executive board.",
+                options: [
+                    "trepidation",
+                    "nonchalance",
+                    "composure",
+                    "aplomb"
+                ],
+                correct: 0,
+                explanation: "'Trepidation' means a feeling of fear, agitation, or dread about something that may happen. This perfectly fits the scenario of corrupt executives facing an unexpected audit."
+            },
+            {
+                id: 6,
+                subject: "English",
+                subjectIndex: 6,
+                question: "Choose the option nearest in meaning to the underlined word:<br><br>He was known to be a highly <strong><u>fastidious</u></strong> researcher who spent weeks cross-referencing his bibliographical references.",
+                options: [
+                    "lazy",
+                    "careless",
+                    "scrupulous",
+                    "audacious"
+                ],
+                correct: 2,
+                explanation: "'Fastidious' means showing or demanding excessive delicacy, extreme care, and attention to detail. This makes 'scrupulous' the closest synonym."
+            },
+            {
+                id: 7,
+                subject: "English",
+                subjectIndex: 7,
+                question: "Choose the option opposite in meaning to the underlined word:<br><br>The political candidate responded to the media allegations with structured, <strong><u>trenchant</u></strong> counter-arguments that silenced his critics.",
+                options: [
+                    "feeble and superficial",
+                    "incisive and sharp",
+                    "combative and bold",
+                    "eloquent and articulate"
+                ],
+                correct: 0,
+                explanation: "'Trenchant' means vigorous, sharp, incisive, and highly effective. The opposite of a sharp, effective argument is one that is 'feeble and superficial'."
+            },
+            {
+                id: 8,
+                subject: "English",
+                subjectIndex: 8,
+                question: "If the central bank _______ the scope of the global financial squeeze earlier, it would have designed buffers to shield local currency valuation.",
+                options: [
+                    "anticipated",
+                    "had anticipated",
+                    "anticipates",
+                    "has anticipated"
+                ],
+                correct: 1,
+                explanation: "This is a third conditional sentence expressing a hypothetical situation in the past and its past result. This structure mandates the past perfect tense ('had anticipated') in the condition clause."
+            },
+            {
+                id: 9,
+                subject: "English",
+                subjectIndex: 9,
+                question: "The newly deployed chief superintendent of police declared that his anti-corruption policy was totally _______.",
+                options: [
+                    "inflexible",
+                    "disingenuous",
+                    "sacrosanct",
+                    "capricious"
+                ],
+                correct: 2,
+                explanation: "'Sacrosanct' means regarded as too important or valuable to be interfered with or violated. This matches the tone of an absolute anti-corruption declaration."
+            },
+            {
+                id: 10,
+                subject: "English",
+                subjectIndex: 10,
+                question: "By the time the National Universities Commission concludes its physical facilities verification exercise next year, our department _______ for eighteen months.",
+                options: [
+                    "is being suspended",
+                    "will have been suspended",
+                    "had been suspended",
+                    "was suspended"
+                ],
+                correct: 1,
+                explanation: "The future perfect continuous tense ('will have been suspended') is required to describe an action that will continue up until a specific point in the future."
+            },
+            {
+                id: 11,
+                subject: "English",
+                subjectIndex: 11,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>CONTROVERSY</strong>",
+                options: [
+                    "con-TRO-ver-sy",
+                    "CON-tro-ver-sy",
+                    "con-tro-VER-sy",
+                    "con-tro-ver-SY"
+                ],
+                correct: 1,
+                explanation: "The primary stress in 'controversy' (noun) traditionally falls on the first syllable: **CON**-tro-ver-sy."
+            },
+            {
+                id: 12,
+                subject: "English",
+                subjectIndex: 12,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>EPITOME</strong>",
+                options: [
+                    "E-pi-tome",
+                    "e-PI-to-me",
+                    "e-pi-TO-me",
+                    "e-pi-to-ME"
+                ],
+                correct: 1,
+                explanation: "The four-syllable word 'epitome' places its primary stress on the second syllable: e-**PI**-to-me."
+            },
+            {
+                id: 13,
+                subject: "English",
+                subjectIndex: 13,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>INDIGENT</strong> (Noun/Adjective)",
+                options: [
+                    "IN-di-gent",
+                    "in-DI-gent",
+                    "in-di-GENT",
+                    "none of the above"
+                ],
+                correct: 0,
+                explanation: "The three-syllable word 'indigent' (meaning poor/needy) is stressed on its first syllable: **IN**-di-gent."
+            },
+            {
+                id: 14,
+                subject: "English",
+                subjectIndex: 14,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>DEMOCRATIZATION</strong>",
+                options: [
+                    "de-mo-cra-ti-za-TION",
+                    "de-mo-cra-ti-ZA-tion",
+                    "de-mo-CRA-ti-za-tion",
+                    "DE-mo-cra-ti-za-tion"
+                ],
+                correct: 1,
+                explanation: "Words ending with the suffix '-tion' almost always take primary stress on the penultimate (second to last) syllable. For 'democratization', this is the sixth syllable: de-mo-cra-ti-**ZA**-tion."
+            },
+            {
+                id: 15,
+                subject: "English",
+                subjectIndex: 15,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>ADMINISTRATIVE</strong>",
+                options: [
+                    "ad-mi-nis-TRA-tive",
+                    "ad-MI-nis-tra-tive",
+                    "AD-mi-nis-tra-tive",
+                    "ad-mi-nis-tra-TIVE"
+                ],
+                correct: 1,
+                explanation: "The primary stress in 'administrative' falls on the second syllable: ad-**MI**-nis-tra-tive."
+            },
+
+            // SUBJECT: Literature-in-English (16-27)
+            {
+                id: 16,
+                subject: "Literature",
+                subjectIndex: 1,
+                question: "When a single verb is applied to two different nouns in a sentence, linking them in completely different semantic senses (e.g., 'He took his hat and his leave'), the writer is utilizing:",
+                options: [
+                    "Litotes",
+                    "Synecdoche",
+                    "Zeugma",
+                    "Chiasmus"
+                ],
+                correct: 2,
+                explanation: "Zeugma is a literary device in which a single word, typically a verb or adjective, joins different parts of a sentence, applying to both in different meanings (one physical, one abstract)."
+            },
+            {
+                id: 17,
+                subject: "Literature",
+                subjectIndex: 2,
+                question: "The structure of a classic Petrarchan (Italian) sonnet is divided organically into which of the following groups of lines?",
+                options: [
+                    "Three quatrains and a concluding rhyming couplet",
+                    "An octave of eight lines followed by a sestet of six lines",
+                    "Two sestets and a concluding heroic couplet",
+                    "Four tercets and a final open sestet"
+                ],
+                correct: 1,
+                explanation: "A Petrarchan sonnet consists of an octave (8 lines, usually rhyming abbaabba) which states a problem or premise, followed by a sestet (6 lines, with varying rhyme schemes like cdecde) which resolves or reflects upon it."
+            },
+            {
+                id: 18,
+                subject: "Literature",
+                subjectIndex: 3,
+                question: "Read the expression below and identify the dominant literary device:<br><br><em>'The white house issued a stern warning concerning international tariff violations.'</em>",
+                options: [
+                    "Metonymy",
+                    "Synecdoche",
+                    "Oxymoron",
+                    "Allusion"
+                ],
+                correct: 0,
+                explanation: "Metonymy is a figure of speech in which an object or concept is referred to by the name of something closely associated with it (e.g., using 'the white house' to represent the president and executive administration)."
+            },
+            {
+                id: 19,
+                subject: "Literature",
+                subjectIndex: 4,
+                question: "In classical tragic drama, the moment of transition where the tragic protagonist discovers or recognizes their true identity, error, or relationship is termed:",
+                options: [
+                    "Hamartia",
+                    "Peripeteia",
+                    "Anagnorisis",
+                    "Catharsis"
+                ],
+                correct: 2,
+                explanation: "Anagnorisis is the moment in a play or other work when a character makes a critical discovery or moves from ignorance to knowledge."
+            },
+            {
+                id: 20,
+                subject: "Literature",
+                subjectIndex: 5,
+                question: "A poem of nineteen lines consisting of five tercets and a concluding quatrain, operating with a highly structured scheme of repeating refrains, is classified as a/an:",
+                options: [
+                    "Sestina",
+                    "Ode",
+                    "Villanelle",
+                    "Ballad"
+                ],
+                correct: 2,
+                explanation: "A villanelle is a nineteen-line poetic form consisting of five tercets (three-line stanzas) followed by a quatrain, characterized by a highly specific pattern of repeating refrains."
+            },
+            {
+                id: 21,
+                subject: "Literature",
+                subjectIndex: 6,
+                question: "The literary device utilized in the phrase <em>'She was not unmindful of her brother's deep distress'</em> is:",
+                options: [
+                    "Hyperbole",
+                    "Litotes",
+                    "Euphemism",
+                    "Chiasmus"
+                ],
+                correct: 1,
+                explanation: "Litotes is a figure of speech that uses understatement, specifically by expressing a positive statement by negating its opposite (e.g., 'not unmindful' to mean very mindful)."
+            },
+            {
+                id: 22,
+                subject: "Literature",
+                subjectIndex: 7,
+                question: "When a dramatic writer introduces a sudden, highly artificial, or illogical mechanism to abruptly resolve a seemingly insoluble plot complication, they are employing:",
+                options: [
+                    "In media res",
+                    "Deus ex machina",
+                    "Foreshadowing",
+                    "Verisimilitude"
+                ],
+                correct: 1,
+                explanation: "'Deus ex machina' (god from the machine) refers to a plot device whereby a seemingly unsolvable problem is suddenly and abruptly resolved by an unexpected and unlikely occurrence."
+            },
+            {
+                id: 23,
+                subject: "Literature",
+                subjectIndex: 8,
+                question: "Identify the figure of speech in the following quote:<br><br><em>'The heavy oak doors groaned on their rusty iron hinges.'</em>",
+                options: [
+                    "Synecdoche",
+                    "Personification",
+                    "Metaphor",
+                    "Simile"
+                ],
+                correct: 1,
+                explanation: "Personification attributes human qualities, emotions, or actions (such as 'groaning') to non-human or inanimate objects like oak doors."
+            },
+            {
+                id: 24,
+                subject: "Literature",
+                subjectIndex: 9,
+                question: "A novel composed entirely of documents, typically in the form of letters, diary entries, or newspaper clippings, is classified as a/an:",
+                options: [
+                    "Picaresque novel",
+                    "Epistolary novel",
+                    "Bildungsroman",
+                    "Historical realism"
+                ],
+                correct: 1,
+                explanation: "An epistolary novel is a novel written as a series of documents, historically letters, though diaries and blog posts are modern equivalents."
+            },
+            {
+                id: 25,
+                subject: "Literature",
+                subjectIndex: 10,
+                question: "The reversal of grammatical structures in successive phrases or clauses (e.g., 'Ask not what your country can do for you, ask what you can do for your country') is known as:",
+                options: [
+                    "Anaphora",
+                    "Antithesis",
+                    "Chiasmus",
+                    "Apostrophe"
+                ],
+                correct: 2,
+                explanation: "Chiasmus is a rhetorical or literary device in which words, grammatical constructions, or concepts are repeated in reverse order."
+            },
+            {
+                id: 26,
+                subject: "Literature",
+                subjectIndex: 11,
+                question: "When the audience possesses critical knowledge about a dramatic situation that the characters on stage remain completely ignorant of, the play is utilizing:",
+                options: [
+                    "Cosmic Irony",
+                    "Verbal Irony",
+                    "Dramatic Irony",
+                    "Situational Irony"
+                ],
+                correct: 2,
+                explanation: "Dramatic irony occurs when the audience or reader knows crucial information about a situation that the characters do not."
+            },
+            {
+                id: 27,
+                subject: "Literature",
+                subjectIndex: 12,
+                question: "A long, formal lyric poem, serious in subject and treatment, elevated in style, and written to celebrate or praise a specific person, object, or event, is a/an:",
+                options: [
+                    "Elegy",
+                    "Ode",
+                    "Sonnet",
+                    "Ballad"
+                ],
+                correct: 1,
+                explanation: "An ode is a type of lyrical stanza. It is structured in three major parts (strophe, antistrophe, epode) and is written to praise or glorify an individual, event, or object."
+            },
+
+            // SUBJECT: Government (28-39)
+            {
+                id: 28,
+                subject: "Government",
+                subjectIndex: 1,
+                question: "In the pre-colonial Yoruba political system of the Oyo Empire, the ultimate administrative and constitutional check on the excesses of the Alaafin was exercised by the:",
+                options: [
+                    "Ogboni Confraternity",
+                    "Are-Ona-Kakanfo",
+                    "Oyomesi Council of Kingmakers",
+                    "Ilaris"
+                ],
+                correct: 2,
+                explanation: "The Oyomesi was a powerful council of seven kingmakers led by the Bashorun. They acted as a major checks-and-balances legislative force, possessing the constitutional power to request the Alaafin's abdication (suicide)."
+            },
+            {
+                id: 29,
+                subject: "Government",
+                subjectIndex: 2,
+                question: "The segmentary and acephalous nature of pre-colonial Igbo political administration was structurally maintained primarily through the absence of:",
+                options: [
+                    "village assemblies",
+                    "centralized dynastic authority",
+                    "age-grade associations",
+                    "ancestral titled societies"
+                ],
+                correct: 1,
+                explanation: "Pre-colonial Igbo society was famously segmentary and decentralized (acephalous, or headless), meaning it lacked a centralized, monolithic dynastic ruler. Power was shared among age grades, council of elders, and titleholders."
+            },
+            {
+                id: 30,
+                subject: "Government",
+                subjectIndex: 3,
+                question: "Under the pre-colonial Hausa-Fulani Emirate system, the chief judicial officer responsible for the administration of Sharia law was the:",
+                options: [
+                    "Waziri",
+                    "Galadima",
+                    "Alkali",
+                    "Sarkin Fada"
+                ],
+                correct: 2,
+                explanation: "The Alkali was the trained Islamic judge who presided over the Alkali courts, interpreting and administering Islamic jurisprudence (Sharia) under the ultimate authority of the Emir."
+            },
+            {
+                id: 31,
+                subject: "Government",
+                subjectIndex: 4,
+                question: "The landmark Clifford Constitution of 1922 is highly significant in Nigeria's constitutional history because it first introduced the:",
+                options: [
+                    "unitary system of government",
+                    "elective principle with income qualifications",
+                    "bicameral central legislature",
+                    "regional executive councils"
+                ],
+                correct: 1,
+                explanation: "The 1922 Clifford Constitution was a milestone because it introduced the elective principle for the first time in Nigeria, allowing 4 elected representatives (3 for Lagos, 1 for Calabar) based on a specific property/income qualification."
+            },
+            {
+                id: 32,
+                subject: "Government",
+                subjectIndex: 5,
+                question: "The colonial constitution that first formally partitioned Nigeria into three administrative regions (North, East, and West) and established regional Houses of Assembly was the:",
+                options: [
+                    "Richards Constitution of 1946",
+                    "Macpherson Constitution of 1951",
+                    "Lyttelton Constitution of 1954",
+                    "Independence Constitution of 1960"
+                ],
+                correct: 0,
+                explanation: "The Richards Constitution of 1946 introduced regionalism by formally establishing three regions, which sought to integrate the traditional native authorities into the regional legislative assemblies."
+            },
+            {
+                id: 33,
+                subject: "Government",
+                subjectIndex: 6,
+                question: "The 1954 Lyttelton Constitution is historically significant in Nigeria because it:",
+                options: [
+                    "abolished the colonial elective principle",
+                    "fully federalized the Nigerian political structure",
+                    "established a unicameral legislature at the center",
+                    "granted absolute independence to Nigeria"
+                ],
+                correct: 1,
+                explanation: "The Lyttelton Constitution of 1954 is widely regarded as the cornerstone of Nigerian federalism because it established a formal federal system, shared powers between the center and the regions, and regionalized the civil service and judiciary."
+            },
+            {
+                id: 34,
+                subject: "Government",
+                subjectIndex: 7,
+                question: "According to classical political theorists like Jean Bodin and Thomas Hobbes, the attribute of 'sovereignty' implies that state power is:",
+                options: [
+                    "conditional and divisible among federating states",
+                    "absolute, permanent, and indivisible",
+                    "subject to international judicial veto",
+                    "solely held by the military high command"
+                ],
+                correct: 1,
+                explanation: "In classical political theory, sovereignty is characterized as absolute, perpetual, indivisible, and supreme, meaning there is no legal power above the sovereign state within its territory."
+            },
+            {
+                id: 35,
+                subject: "Government",
+                subjectIndex: 8,
+                question: "The public administrative institution designed to investigate citizens' complaints against abuse of administrative power or official corruption by government departments is the:",
+                options: [
+                    "Judicial Service Commission",
+                    "Civil Service Commission",
+                    "Ombudsman (Public Complaints Commission)",
+                    "Code of Conduct Tribunal"
+                ],
+                correct: 2,
+                explanation: "The Ombudsman (established as the Public Complaints Commission in Nigeria in 1975) is an independent public body set up to investigate grievances by citizens against administrative injustice or official high-handedness."
+            },
+            {
+                id: 36,
+                subject: "Government",
+                subjectIndex: 9,
+                question: "Nigeria's foreign policy during the Cold War era was theoretically characterized by non-alignment, which fundamentally meant:",
+                options: [
+                    "total isolation from global diplomatic trade",
+                    "refusing to join military or ideological alliances with either the Western or Eastern blocs",
+                    "forming a political union exclusively with communist states",
+                    "absolute military subjugation under British colonial rule"
+                ],
+                correct: 1,
+                explanation: "Non-alignment meant that Nigeria maintained a neutral, independent stance on major global issues, refusing to bind itself ideologically or militarily to either the US-led Western capitalist bloc or the Soviet-led Eastern communist bloc."
+            },
+            {
+                id: 37,
+                subject: "Government",
+                subjectIndex: 10,
+                question: "The monumental 1976 Local Government Reforms in Nigeria were structurally unique because they:",
+                options: [
+                    "subjugated all local councils directly under traditional rulers",
+                    "established local governments as a standardized, third tier of federal governance",
+                    "completely abolished rural taxation systems",
+                    "merged local council administration with state judicial organs"
+                ],
+                correct: 1,
+                explanation: "The 1976 Reforms standardized local government structures across Nigeria for the first time, recognizing local government as a distinct, third tier of the federal system with institutional functions and financial allocations."
+            },
+            {
+                id: 38,
+                subject: "Government",
+                subjectIndex: 11,
+                question: "The deliberate and manipulative redrawing of electoral constituency boundaries to favor a specific political party or interest is termed:",
+                options: [
+                    "Delimitation",
+                    "Franchising",
+                    "Gerrymandering",
+                    "Malapportionment"
+                ],
+                correct: 2,
+                explanation: "Gerrymandering is a highly manipulative political practice of carving out legislative boundaries to create artificial majorities or advantages for a specific party during elections."
+            },
+            {
+                id: 39,
+                subject: "Government",
+                subjectIndex: 12,
+                question: "Universal Adult Suffrage was formally introduced across all regions of Nigeria under the:",
+                options: [
+                    "Macpherson Constitution of 1951",
+                    "Independence Constitution of 1960",
+                    "Republican Constitution of 1963",
+                    "1979 Presidential Constitution"
+                ],
+                correct: 3,
+                explanation: "While southern Nigeria enjoyed universal franchise earlier, northern women were disenfranchised due to cultural factors until the 1979 Constitution fully established unified Universal Adult Suffrage across the federation."
+            },
+
+            // SUBJECT: Christian Religious Studies (40-50)
+            {
+                id: 40,
+                subject: "CRS",
+                subjectIndex: 1,
+                question: "Following the historic division of the Israelite kingdom, Jeroboam established golden calves at Bethel and Dan primarily to:",
+                options: [
+                    "honor the wilderness tabernacle traditions of Aaron",
+                    "prevent the northern tribes from travelling to Jerusalem to worship",
+                    "appease the military alliance of the Pharaoh of Egypt",
+                    "execute the covenant instructions of Prophet Ahijah"
+                ],
+                correct: 1,
+                explanation: "Jeroboam feared that if the citizens of the northern kingdom of Israel kept traveling to the temple in Jerusalem (capital of the southern kingdom of Judah) to sacrifice, their political allegiance would drift back to Rehoboam (1 Kings 12:26-28)."
+            },
+            {
+                id: 41,
+                subject: "CRS",
+                subjectIndex: 2,
+                question: "In the prophetic trial of power on Mount Carmel, Elijah commanded water to be poured over his offering three times to:",
+                options: [
+                    "demonstrate to the skeptical assembly that no hidden fire or deception was involved",
+                    "purify the stone altar of prior Canaanite contamination",
+                    "symbolize the dynamic agricultural powers of Yahweh",
+                    "represent the early and latter rains of Israel"
+                ],
+                correct: 0,
+                explanation: "By saturating the wood, meat, and filling the surrounding trench with water, Elijah made it physically impossible for ordinary match-striking or subterranean trickery to light the altar, ensuring the fire was clearly miraculous."
+            },
+            {
+                id: 42,
+                subject: "CRS",
+                subjectIndex: 3,
+                question: "Which of Israel's military commanders fiercely opposed King David's decision to conduct a national military census, warning that it would bring divine wrath?",
+                options: [
+                    "Amasa",
+                    "Abner",
+                    "Joab",
+                    "Benaiah"
+                ],
+                correct: 2,
+                explanation: "Joab, the pragmatic commander of David's army, protested against the census, noting that it was a prideful act displaying reliance on military numbers rather than God's covenant protection (2 Samuel 24:3)."
+            },
+            {
+                id: 43,
+                subject: "CRS",
+                subjectIndex: 4,
+                question: "The primary theological charge upon which Jesus was formally condemned to death by the Jewish Sanhedrin under High Priest Caiaphas was:",
+                options: [
+                    "His command to refuse paying tax revenues to Tiberius Caesar",
+                    "His blasphemous claim to be the Son of God",
+                    "His radical physical cleansing of the temple courts",
+                    "His flagrant violation of traditional Pharisaic Sabbath laws"
+                ],
+                correct: 1,
+                explanation: "While the Romans eventually executed Jesus on political charges of sedition, the Jewish religious council (the Sanhedrin) condemned Him under their law for blasphemy after He affirmed His identity as the Messiah and Son of God."
+            },
+            {
+                id: 44,
+                subject: "CRS",
+                subjectIndex: 5,
+                question: "In the book of Amos, the prophet directed his fiercest indictments against the wealthy elites of Samaria for:",
+                options: [
+                    "bringing unblemished animals to pagan high places",
+                    "systemic social injustice and ruthless exploitation of the poor",
+                    "refusing to support the priesthood with grain tithes",
+                    "failing to defend the city borders from Assyrian infiltration"
+                ],
+                correct: 1,
+                explanation: "Amos is the prophet of social justice. His central message condemned the wealthy ruling class who lived in luxury ('beds of ivory') while stomping upon the heads of the poor and perverting judicial integrity at the city gates."
+            },
+            {
+                id: 45,
+                subject: "CRS",
+                subjectIndex: 6,
+                question: "King Josiah's radical religious reformation in Judah was triggered by the accidental discovery of the Book of the Law in the temple by:",
+                options: [
+                    "Shaphan the scribe",
+                    "Hilkiah the high priest",
+                    "Huldah the prophetess",
+                    "Jeremiah the priest"
+                ],
+                correct: 1,
+                explanation: "During temple renovations commissioned by King Josiah, Hilkiah the high priest found the forgotten scroll of the Book of the Law (usually identified as Deuteronomy) and handed it to Shaphan the scribe (2 Kings 22:8)."
+            },
+            {
+                id: 46,
+                subject: "CRS",
+                subjectIndex: 7,
+                question: "In his Epistle to the Galatians, Apostle Paul asserted that justification before God is obtained exclusively through:",
+                options: [
+                    "scrupulous adherence to the Mosaic Decalogue",
+                    "faith in Jesus Christ, independent of the works of the Law",
+                    "systematic participation in liturgical sacraments",
+                    "performance of humanitarian works and communal charity"
+                ],
+                correct: 1,
+                explanation: "The core of Paul's theological argument in Galatians is justification by grace through faith in Christ alone. He fiercely opposed the Judaisers who taught that Gentile converts had to keep the Mosaic law (like circumcision) to be saved."
+            },
+            {
+                id: 47,
+                subject: "CRS",
+                subjectIndex: 8,
+                question: "The appointment of the seven deacons in the early Jerusalem church (Acts 6) was triggered by a dispute concerning the:",
+                options: [
+                    "neglect of Hellenistic widows in the daily distribution of food",
+                    "admissibility of uncircumcised Gentile converts into fellowship",
+                    "embezzlement of treasury funds by Ananias and Sapphira",
+                    "doctrinal shift in the preaching of Stephen"
+                ],
+                correct: 0,
+                explanation: "The Hellenists (Greek-speaking Jewish Christians) complained that their widows were being overlooked in the daily food distribution by the Hebrew-speaking believers, leading the Apostles to appoint seven men to oversee this service."
+            },
+            {
+                id: 48,
+                subject: "CRS",
+                subjectIndex: 9,
+                question: "Prophet Hosea's painful marriage to Gomer, an unfaithful wife, was a prophetic drama designed to illustrate:",
+                options: [
+                    "the absolute social dangers of marrying foreign women",
+                    "Israel's spiritual adultery and flagrant breach of her covenant with Yahweh",
+                    "the legal processes of divorce in ancient Near East cultures",
+                    "the physical barrenness that would consume Ephraim"
+                ],
+                correct: 1,
+                explanation: "Yahweh used Hosea's tragic personal marriage to a prostitute as a physical metaphor for Israel's unfaithfulness—her pursuit of pagan fertility gods (like Baal) despite God's enduring love."
+            },
+            {
+                id: 49,
+                subject: "CRS",
+                subjectIndex: 10,
+                question: "Which of the following military commanders was anointed by Elisha's messenger to completely destroy the dynasty of Ahab and eliminate Baal worship in Israel?",
+                options: [
+                    "Jehu",
+                    "Jehoahaz",
+                    "Jeroboam II",
+                    "Hazael"
+                ],
+                correct: 0,
+                explanation: "Elisha sent a young prophet to anoint Jehu, a military commander, as king over Israel, with the specific mandate to execute judgment on the house of Ahab and wipe out Jezebel's Baal system (2 Kings 9:1-7)."
+            },
+            {
+                id: 50,
+                subject: "CRS",
+                subjectIndex: 11,
+                question: "In his First Epistle to the Corinthians (Chapter 13), Paul identified the greatest and most enduring of all spiritual graces to be:",
+                options: [
+                    "Faith",
+                    "Prophecy",
+                    "Hope",
+                    "Love (Charity)"
+                ],
+                correct: 3,
+                explanation: "Paul famously concludes his discourse on spiritual gifts by declaring: 'And now abide faith, hope, love, these three; but the greatest of these is love' (1 Corinthians 13:13)."
+            }
+        ];
+
+        // Core CBT Application State
+        const state = {
+            currentIdx: 0,
+            answers: Array(50).fill(null),
+            examDuration: 20 * 60, // 20 minutes in seconds
+            secondsRemaining: 20 * 60,
+            timerInterval: null,
+            examSubmitted: false,
+            reviewMode: false,
+            outOfFocusTimer: null
+        };
+
+        const HISTORY_STORAGE_KEY = 'lawAspirantsHistory';
+
+        window.onload = function() {
+            initializeSubjectTabs();
+            renderQuestion();
+            renderQuestionGrid();
+            startExamTimer();
+            setupKeyboardShortcuts();
+            setupPageProtection();
+            updateAnsweredBadge();
+            renderHistoryList();
+        };
+
+        // Dynamic Subjects Configuration
+        const SUBJECTS = [
+            { name: "English", start: 0, end: 14, label: "Use of English" },
+            { name: "Literature", start: 15, end: 26, label: "Literature" },
+            { name: "Government", start: 27, end: 38, label: "Government" },
+            { name: "CRS", start: 39, end: 49, label: "CRS" }
+        ];
+
+        function initializeSubjectTabs() {
+            const container = document.getElementById("subject-tabs-container");
+            container.innerHTML = "";
+            SUBJECTS.forEach((sub, i) => {
+                const btn = document.createElement("button");
+                btn.id = `tab-${sub.name}`;
+                btn.className = "px-4 py-2 text-xs font-bold uppercase rounded-lg border border-transparent whitespace-nowrap transition cursor-pointer";
+                btn.textContent = `${sub.label} (${sub.end - sub.start + 1})`;
+                btn.onclick = () => jumpToSubject(sub.start);
+                container.appendChild(btn);
+            });
+            updateActiveSubjectTab();
+        }
+
+        function updateActiveSubjectTab() {
+            const currentQ = QUESTIONS_DATABASE[state.currentIdx];
+            SUBJECTS.forEach(sub => {
+                const tab = document.getElementById(`tab-${sub.name}`);
+                if (!tab) return;
+                if (currentQ.subject === sub.name) {
+                    tab.className = "px-4 py-2 text-xs font-bold uppercase rounded-lg bg-amber-500 text-blue-900 border border-amber-400 shadow whitespace-nowrap transition cursor-pointer";
+                } else {
+                    tab.className = "px-4 py-2 text-xs font-bold uppercase rounded-lg bg-blue-800 text-blue-100 hover:bg-blue-700 whitespace-nowrap transition cursor-pointer";
+                }
+            });
+        }
+
+        function setupKeyboardShortcuts() {
+            document.addEventListener("keydown", function(e) {
+                if (state.examSubmitted && !state.reviewMode) return;
+                
+                // Skip if typing in calculator or modal input
+                if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
+
+                const key = e.key.toLowerCase();
+                const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+                if (key === 'printscreen' || key === 'f12' || (ctrlOrMeta && key === 'u') || (ctrlOrMeta && key === 's') || (ctrlOrMeta && key === 'p')) {
+                    e.preventDefault();
+                    return;
+                }
+
+                if (key === 'a') selectOption(0);
+                else if (key === 'b') selectOption(1);
+                else if (key === 'c') selectOption(2);
+                else if (key === 'd') selectOption(3);
+                else if (key === 'p') prevQuestion();
+                else if (key === 'n') nextQuestion();
+                else if (key === 's') confirmSubmit();
+                else if (key === 'h') showInstructions();
+            });
+        }
+
+        function setupPageProtection() {
+            document.addEventListener('contextmenu', (e) => e.preventDefault());
+            document.addEventListener('selectstart', (e) => e.preventDefault());
+            document.addEventListener('copy', (e) => e.preventDefault());
+            document.addEventListener('cut', (e) => e.preventDefault());
+            document.addEventListener('paste', (e) => e.preventDefault());
+            document.addEventListener('dragstart', (e) => e.preventDefault());
+            window.addEventListener('blur', startOutOfFocusTimer);
+            window.addEventListener('focus', cancelOutOfFocusTimer);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    startOutOfFocusTimer();
+                } else {
+                    cancelOutOfFocusTimer();
+                }
+            });
+            window.addEventListener('beforeprint', (e) => e.preventDefault());
+        }
+
+        function startOutOfFocusTimer() {
+            if (state.examSubmitted || state.reviewMode) return;
+            if (state.outOfFocusTimer) clearTimeout(state.outOfFocusTimer);
+            state.outOfFocusTimer = setTimeout(() => {
+                if (!state.examSubmitted && !state.reviewMode) {
+                    submitExam();
+                }
+            }, 10000);
+        }
+
+        function cancelOutOfFocusTimer() {
+            if (state.outOfFocusTimer) {
+                clearTimeout(state.outOfFocusTimer);
+                state.outOfFocusTimer = null;
+            }
+        }
+
+        // Jump to first question of selected subject
+        function jumpToSubject(startIdx) {
+            state.currentIdx = startIdx;
+            renderQuestion();
+            renderQuestionGrid();
+        }
+
+        function renderQuestion() {
+            const qData = QUESTIONS_DATABASE[state.currentIdx];
+            
+            // Set subject badge
+            const badge = document.getElementById("current-subject-badge");
+            const activeSub = SUBJECTS.find(s => s.name === qData.subject);
+            badge.textContent = activeSub ? activeSub.label : qData.subject;
+
+            // Set progress count
+            const progress = document.getElementById("question-progress-count");
+            progress.textContent = `Question ${qData.subjectIndex} of ${activeSub ? (activeSub.end - activeSub.start + 1) : 12}`;
+
+            // Set question stem
+            const qText = document.getElementById("question-text");
+            qText.innerHTML = `<span class="font-bold text-blue-800">${state.currentIdx + 1}.</span> ${qData.question}`;
+
+            // Render options
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            const optLabels = ["A", "B", "C", "D"];
+            qData.options.forEach((optText, i) => {
+                const isSelected = state.answers[state.currentIdx] === i;
+                const optDiv = document.createElement("div");
+                
+                // Highlight option if selected
+                let divClass = "flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition select-none ";
+                if (isSelected) {
+                    divClass += "bg-blue-50 border-blue-600 text-blue-900 ring-2 ring-blue-600/10";
+                } else {
+                    divClass += "bg-white border-slate-200 hover:bg-slate-50 text-slate-700";
+                }
+
+                // If in review mode, show correct/wrong options explicitly
+                if (state.reviewMode) {
+                    const isCorrect = qData.correct === i;
+                    if (isCorrect) {
+                        divClass = "flex items-start gap-3 p-3 rounded-lg border bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-500/20";
+                    } else if (isSelected) {
+                        divClass = "flex items-start gap-3 p-3 rounded-lg border bg-rose-50 border-rose-500 text-rose-900 ring-2 ring-rose-500/20";
+                    } else {
+                        divClass = "flex items-start gap-3 p-3 rounded-lg border border-slate-200 opacity-60 text-slate-500";
+                    }
+                }
+
+                optDiv.className = divClass;
+                optDiv.onclick = () => {
+                    if (!state.examSubmitted) {
+                        selectOption(i);
+                    }
+                };
+
+                // Option content inside div
+                let iconHtml = `<span class="flex-shrink-0 h-5 w-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white">${optLabels[i]}</span>`;
+                if (isSelected) {
+                    iconHtml = `<span class="flex-shrink-0 h-5 w-5 rounded-full border-2 border-blue-600 bg-blue-600 text-white flex items-center justify-center text-xs font-bold">${optLabels[i]}</span>`;
+                }
+                if (state.reviewMode) {
+                    const isCorrect = qData.correct === i;
+                    if (isCorrect) {
+                        iconHtml = `<span class="flex-shrink-0 h-5 w-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold"><span class="material-icons text-xs">done</span></span>`;
+                    } else if (isSelected) {
+                        iconHtml = `<span class="flex-shrink-0 h-5 w-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold"><span class="material-icons text-xs">close</span></span>`;
+                    }
+                }
+
+                optDiv.innerHTML = `
+                    ${iconHtml}
+                    <span class="text-sm font-medium leading-relaxed">${optText}</span>
+                `;
+                optionsContainer.appendChild(optDiv);
+            });
+
+            // Set Navigation button states
+            document.getElementById("btn-prev").disabled = state.currentIdx === 0;
+            document.getElementById("btn-next").disabled = state.currentIdx === QUESTIONS_DATABASE.length - 1;
+
+            // Highlight tab
+            updateActiveSubjectTab();
+
+            // Set global percentage completion progress
+            const progressPercent = Math.round((state.answers.filter(a => a !== null).length / 50) * 100);
+            document.getElementById("global-progress-percent").textContent = `${progressPercent}%`;
+
+            // Reveal explanation if in review mode
+            const expContainer = document.getElementById("explanation-container");
+            if (state.reviewMode) {
+                expContainer.classList.remove("hidden");
+                document.getElementById("explanation-text").innerHTML = qData.explanation;
+            } else {
+                expContainer.classList.add("hidden");
+            }
+        }
+
+        function selectOption(optIndex) {
+            if (state.examSubmitted) return;
+            state.answers[state.currentIdx] = optIndex;
+            renderQuestion();
+            renderQuestionGrid();
+            updateAnsweredBadge();
+        }
+
+        function prevQuestion() {
+            if (state.currentIdx > 0) {
+                state.currentIdx--;
+                renderQuestion();
+                renderQuestionGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIdx < QUESTIONS_DATABASE.length - 1) {
+                state.currentIdx++;
+                renderQuestion();
+                renderQuestionGrid();
+            }
+        }
+
+        function renderQuestionGrid() {
+            const container = document.getElementById("grid-container");
+            container.innerHTML = "";
+
+            for (let i = 0; i < QUESTIONS_DATABASE.length; i++) {
+                const btn = document.createElement("button");
+                btn.className = "h-9 w-9 rounded-lg font-bold text-xs flex items-center justify-center border transition cursor-pointer ";
+                btn.textContent = i + 1;
+
+                const isCurrent = i === state.currentIdx;
+                const isAnswered = state.answers[i] !== null;
+
+                if (isCurrent) {
+                    btn.className += "bg-blue-600 text-white border-blue-700 shadow-md ring-2 ring-blue-600/30";
+                } else if (isAnswered) {
+                    btn.className += "bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700";
+                } else {
+                    btn.className += "bg-slate-200 text-slate-700 border-slate-300 hover:bg-slate-300";
+                }
+
+                // In review mode, show correct/wrong coloring in grid
+                if (state.reviewMode) {
+                    const isCorrect = state.answers[i] === QUESTIONS_DATABASE[i].correct;
+                    if (isCurrent) {
+                        btn.className = "h-9 w-9 rounded-lg font-bold text-xs flex items-center justify-center border transition cursor-pointer bg-blue-600 text-white border-blue-700 ring-2 ring-blue-600/30";
+                    } else if (isCorrect) {
+                        btn.className = "h-9 w-9 rounded-lg font-bold text-xs flex items-center justify-center border transition cursor-pointer bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200";
+                    } else {
+                        btn.className = "h-9 w-9 rounded-lg font-bold text-xs flex items-center justify-center border transition cursor-pointer bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-200";
+                    }
+                }
+
+                btn.onclick = () => {
+                    state.currentIdx = i;
+                    renderQuestion();
+                    renderQuestionGrid();
+                };
+
+                container.appendChild(btn);
+            }
+        }
+
+        function updateAnsweredBadge() {
+            const count = state.answers.filter(a => a !== null).length;
+            document.getElementById("answered-badge").textContent = `${count}/50 Answered`;
+        }
+
+        function startExamTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (state.secondsRemaining <= 0) {
+                    clearInterval(state.timerInterval);
+                    autoSubmitExam();
+                } else {
+                    state.secondsRemaining--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(state.secondsRemaining / 60);
+            const seconds = state.secondsRemaining % 60;
+            const formatted = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById("timer-display").textContent = formatted;
+
+            // Flash red timer when under 2 minutes
+            const timerBox = document.getElementById("timer-display").parentElement;
+            if (state.secondsRemaining < 120) {
+                timerBox.className = "bg-red-600 px-4 py-2 rounded-lg border border-red-400 shadow-lg text-center min-w-[120px] animate-pulse";
+            } else {
+                timerBox.className = "bg-red-800 px-4 py-2 rounded-lg border border-red-500 shadow-lg text-center min-w-[120px]";
+            }
+        }
+
+        function confirmSubmit() {
+            const candidateNameInput = document.getElementById("candidate-name-input");
+            const enteredName = (candidateNameInput?.value || '').trim();
+
+            if (!enteredName) {
+                showModal(
+                    "Name Required",
+                    "Please enter your name before submitting the exam.",
+                    "person",
+                    "bg-amber-100 text-amber-700",
+                    "OK",
+                    () => {
+                        closeModal();
+                        candidateNameInput?.focus();
+                    }
+                );
+                return;
+            }
+
+            const unansweredCount = 50 - state.answers.filter(a => a !== null).length;
+            let msg = "Are you absolutely sure you want to finalize and submit your answers?";
+            if (unansweredCount > 0) {
+                msg = `WARNING: You have exactly ${unansweredCount} unanswered questions! Submitting now will finalize your grade. Are you sure?`;
+            }
+            
+            showModal(
+                "Final Submission",
+                msg,
+                "done_all",
+                "bg-amber-100 text-amber-700",
+                "Submit My Work",
+                () => {
+                    closeModal();
+                    submitExam();
+                }
+            );
+        }
+
+        function autoSubmitExam() {
+            showModal(
+                "Time Lapsed!",
+                "The 20-minute exam threshold has expired. The system will now lock inputs and automatically compile your academic script. Press OK to continue.",
+                "alarm_off",
+                "bg-red-100 text-red-700",
+                "OK",
+                () => {
+                    closeModal();
+                    submitExam();
+                }
+            );
+        }
+
+        function submitExam() {
+            cancelOutOfFocusTimer();
+            state.examSubmitted = true;
+            clearInterval(state.timerInterval);
+            
+            // Calculate scores
+            let score = 0;
+            const subjectAnalysis = {
+                English: { correct: 0, total: 15 },
+                Literature: { correct: 0, total: 12 },
+                Government: { correct: 0, total: 12 },
+                CRS: { correct: 0, total: 11 }
+            };
+
+            QUESTIONS_DATABASE.forEach((q, i) => {
+                if (state.answers[i] === q.correct) {
+                    score += MARKS_PER_QUESTION;
+                    subjectAnalysis[q.subject].correct++;
+                }
+            });
+
+            // Calculate metrics
+            const percent = Math.round((score / MAX_EXAM_SCORE) * 100);
+            const timeElapsed = state.examDuration - state.secondsRemaining;
+            const elMinutes = Math.floor(timeElapsed / 60);
+            const elSeconds = timeElapsed % 60;
+
+            const candidateName = (document.getElementById("candidate-name-input")?.value || '').trim() || 'Candidate';
+            const historyEntry = {
+                id: Date.now(),
+                candidateName,
+                score,
+                percent,
+                maxScore: MAX_EXAM_SCORE,
+                answers: [...state.answers],
+                timeElapsed,
+                timestamp: new Date().toLocaleString(),
+                subjectAnalysis
+            };
+
+            const existingHistory = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+            existingHistory.unshift(historyEntry);
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(existingHistory.slice(0, 15)));
+            renderHistoryList();
+
+            // Set result sheet DOM elements
+            document.getElementById("results-total-score").textContent = `${score} / ${MAX_EXAM_SCORE}`;
+            document.getElementById("results-percent-score").textContent = `${percent}% Score`;
+            document.getElementById("results-time-elapsed").textContent = `${elMinutes.toString().padStart(2, '0')}:${elSeconds.toString().padStart(2, '0')}`;
+
+            // Populate subject matrix rows
+            const tbody = document.getElementById("results-table-body");
+            tbody.innerHTML = "";
+
+            Object.keys(subjectAnalysis).forEach(subKey => {
+                const data = subjectAnalysis[subKey];
+                const accuracy = Math.round((data.correct / data.total) * 100);
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50 border-b border-slate-100";
+                
+                let subLabel = subKey;
+                if (subKey === "English") subLabel = "Use of English";
+                else if (subKey === "Literature") subLabel = "Literature-in-English";
+
+                tr.innerHTML = `
+                    <td class="p-3 font-semibold text-slate-800">${subLabel}</td>
+                    <td class="p-3 text-center text-slate-500">${data.total}</td>
+                    <td class="p-3 text-center text-slate-700 font-bold">${data.correct}</td>
+                    <td class="p-3 text-right">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${accuracy >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${accuracy}%</span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Hide normal submit button
+            document.getElementById("btn-submit").style.display = "none";
+
+            // Open Results Screen modal
+            document.getElementById("results-modal").classList.remove("hidden");
+        }
+
+        function startReviewMode() {
+            state.reviewMode = true;
+            document.getElementById("results-modal").classList.add("hidden");
+            state.currentIdx = 0;
+            renderQuestion();
+            renderQuestionGrid();
+        }
+
+        function renderHistoryList() {
+            const historyList = document.getElementById("history-list");
+            if (!historyList) return;
+
+            const history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+            if (history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-600">
+                        No history yet. Complete a mock exam and it will appear here.
+                    </div>
+                `;
+                return;
+            }
+
+            historyList.innerHTML = history.map((entry) => `
+                <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <div class="font-semibold text-slate-800">${entry.candidateName}</div>
+                            <div class="text-xs text-slate-500">${entry.timestamp}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-blue-700">${entry.score} / ${entry.maxScore}</div>
+                            <div class="text-xs text-slate-500">${entry.percent}% score</div>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs text-slate-500">Time: ${Math.floor(entry.timeElapsed / 60).toString().padStart(2, '0')}:${(entry.timeElapsed % 60).toString().padStart(2, '0')}</div>
+                        <button onclick="openHistoryEntry(${entry.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3 py-2 rounded-lg transition">Open Corrections</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showHistory() {
+            renderHistoryList();
+            document.getElementById("history-modal").classList.remove("hidden");
+        }
+
+        function closeHistory() {
+            document.getElementById("history-modal").classList.add("hidden");
+        }
+
+        function openHistoryEntry(entryId) {
+            const history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+            const entry = history.find((item) => item.id === entryId);
+            if (!entry) return;
+
+            state.answers = [...entry.answers];
+            state.currentIdx = 0;
+            state.examSubmitted = true;
+            state.reviewMode = true;
+            state.secondsRemaining = state.examDuration;
+
+            document.getElementById("history-modal").classList.add("hidden");
+            document.getElementById("results-modal").classList.add("hidden");
+            document.getElementById("btn-submit").style.display = "none";
+
+            initializeSubjectTabs();
+            renderQuestion();
+            renderQuestionGrid();
+            updateAnsweredBadge();
+        }
+        function resetExamState() {
+            cancelOutOfFocusTimer();
+            state.currentIdx = 0;
+            state.answers = Array(50).fill(null);
+            state.secondsRemaining = state.examDuration;
+            state.examSubmitted = false;
+            state.reviewMode = false;
+
+            document.getElementById("results-modal").classList.add("hidden");
+            document.getElementById("btn-submit").style.display = "flex";
+
+            initializeSubjectTabs();
+            renderQuestion();
+            renderQuestionGrid();
+            startExamTimer();
+            updateAnsweredBadge();
+        }
+
+        // System Modal functions
+        function showModal(title, msg, icon, iconClass, actionBtnText, onActionCallback) {
+            document.getElementById("modal-title").textContent = title;
+            document.getElementById("modal-message").textContent = msg;
+            
+            const iconEl = document.getElementById("modal-icon");
+            iconEl.textContent = icon;
+            document.getElementById("modal-icon-container").className = `h-16 w-16 rounded-full mx-auto flex items-center justify-center ${iconClass}`;
+
+            const actionBtn = document.getElementById("modal-btn-action");
+            actionBtn.textContent = actionBtnText;
+            actionBtn.onclick = onActionCallback;
+
+            document.getElementById("custom-modal-overlay").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("custom-modal-overlay").classList.add("hidden");
+        }
+
+        // Instructions Modal functions
+        function showInstructions() {
+            document.getElementById("instructions-modal").classList.remove("hidden");
+        }
+        function closeInstructions() {
+            document.getElementById("instructions-modal").classList.add("hidden");
+        }
+
+        // Built-in basic scientific system calculator logic
+        let calcVal = "";
+        function toggleCalculator() {
+            const calc = document.getElementById("calculator-widget");
+            calc.classList.toggle("hidden");
+            if (!calc.classList.contains("hidden")) {
+                calcClear();
+            }
+        }
+        function calcNum(n) {
+            calcVal += n;
+            document.getElementById("calc-screen").textContent = calcVal;
+        }
+        function calcOp(op) {
+            // Prevent consecutive operators
+            if (calcVal === "" || ["+", "-", "*", "/"].includes(calcVal.slice(-1))) return;
+            calcVal += op;
+            document.getElementById("calc-screen").textContent = calcVal;
+        }
+        function calcClear() {
+            calcVal = "";
+            document.getElementById("calc-screen").textContent = "0";
+        }
+        function calcBack() {
+            calcVal = calcVal.slice(0, -1);
+            document.getElementById("calc-screen").textContent = calcVal === "" ? "0" : calcVal;
+        }
+        function calcEqual() {
+            try {
+                if (calcVal === "") return;
+                const result = eval(calcVal);
+                calcVal = String(result);
+                document.getElementById("calc-screen").textContent = calcVal;
+            } catch (err) {
+                document.getElementById("calc-screen").textContent = "Error";
+                calcVal = "";
+            }
+        }
+    </script>
+</body>
+</html>
